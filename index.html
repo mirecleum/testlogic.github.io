@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Логические задачи с забавными существами</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .task-number {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+
+        .task-title {
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        .task-type {
+            background: #e0e0e0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            color: #666;
+            margin-left: auto;
+        }
+
+        .condition {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .condition ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .condition li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .creature {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .item {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #744210;
+        }
+
+        .law-box {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+            font-size: 1.1em;
+            text-align: center;
+            color: #4a0072;
+        }
+
+        .question {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .question strong {
+            color: #856404;
+        }
+
+        .options {
+            margin: 15px 0;
+        }
+
+        .option {
+            background: #f1f3f4;
+            padding: 12px 20px;
+            margin: 8px 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .option:hover {
+            background: #e8eaed;
+        }
+
+        .option-num {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        details {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border-radius: 15px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 15px 25px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            outline: none;
+            display: flex;
+            align-items: center;
+        }
+
+        summary::before {
+            content: "🔍";
+            margin-right: 10px;
+        }
+
+        summary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .answer-content {
+            background: white;
+            padding: 20px;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .correct-answer {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #155724;
+        }
+
+        .explanation {
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .explanation p {
+            margin-bottom: 10px;
+        }
+
+        .logic-symbol {
+            background: #6c757d;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
+        .character-card {
+            display: inline-block;
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .character-name {
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            margin-top: 30px;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .task-card {
+                padding: 20px;
+            }
+            
+            .task-type {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Логические задачи</h1>
+        <p class="subtitle">с участием <span class="creature">Крокозябр</span>, <span class="creature">Шуршунчиков</span> и других странных существ</p>
+
+        <!-- Задача 1 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">1</div>
+                <div class="task-title">Диета Пупырок</div>
+                <span class="task-type">Множества</span>
+            </div>
+            
+            <div class="condition">
+                <p>В заповеднике живут <span class="creature">Пупырки</span>. Известно, что:</p>
+                <ul>
+                    <li>Все Пупырки любят грызть <span class="item">Шмяки</span> (это такие мягкие камни).</li>
+                    <li>Некоторые Пупырки, которые любят Шмяки, также обожают пить <span class="item">Глюк-колу</span>.</li>
+                    <li>Ни одна Пупырка не ест <span class="item">Кактусы</span>.</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                <strong>❓ Вопрос:</strong> Какое из следующих утверждений <em>гарантированно</em> верно?
+            </div>
+
+            <div class="options">
+                <div class="option">
+                    <span class="option-num">1</span>
+                    Все, кто пьет Глюк-колу — это Пупырки.
+                </div>
+                <div class="option">
+                    <span class="option-num">2</span>
+                    Существует Пупырка, которая не ест Кактус и грызет Шмяк.
+                </div>
+                <div class="option">
+                    <span class="option-num">3</span>
+                    Если существо ест Кактус, то оно может быть особо голодной Пупыркой.
+                </div>
+            </div>
+
+            <details>
+                <summary>Показать ответ и объяснение</summary>
+                <div class="answer-content">
+                    <div class="correct-answer">✅ Верно утверждение №2</div>
+                    <div class="explanation">
+                        <p><strong>1. Неверно.</strong> В условии сказано, что некоторые Пупырки пьют Глюк-колу, но не сказано, что <em>только</em> они. Глюк-колу может пить кто угодно еще.</p>
+                        <p><strong>2. Верно.</strong> Все Пупырки грызут Шмяки и ни одна не ест Кактусы. Значит, любая Пупырка подходит под это описание.</p>
+                        <p><strong>3. Неверно.</strong> Условие «Ни одна Пупырка не ест Кактусы» строгое (операция <span class="logic-symbol">НЕ</span>).</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Задача 2 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">2</div>
+                <div class="task-title">Закон Зюзи</div>
+                <span class="task-type">Импликация</span>
+            </div>
+            
+            <div class="condition">
+                <p>В стране Озверин есть строгий закон природы для существ, называемых <span class="creature">Зюзи</span>:</p>
+            </div>
+
+            <div class="law-box">
+                «Если Зюзя чихает, то она становится фиолетовой»
+            </div>
+
+            <div class="question">
+                <strong>❓ Вопрос:</strong> Вы видите перед собой четыре существа. Кого из них нужно обязательно проверить, чтобы узнать, не нарушается ли закон природы?
+            </div>
+
+            <div class="options">
+                <div class="option">
+                    <span class="option-num">1</span>
+                    Чихающая Зюзя
+                </div>
+                <div class="option">
+                    <span class="option-num">2</span>
+                    Не чихающая Зюзя
+                </div>
+                <div class="option">
+                    <span class="option-num">3</span>
+                    Фиолетовая Зюзя
+                </div>
+                <div class="option">
+                    <span class="option-num">4</span>
+                    Зелёная (не фиолетовая) Зюзя
+                </div>
+            </div>
+
+            <details>
+                <summary>Показать ответ и объяснение</summary>
+                <div class="answer-content">
+                    <div class="correct-answer">✅ Нужно проверить №1 и №4</div>
+                    <div class="explanation">
+                        <p>Это классическая задача на импликацию <span class="logic-symbol">A → B</span></p>
+                        <p><strong>№1 (Чихает):</strong> Надо проверить, стала ли она фиолетовой. Если нет — закон нарушен.</p>
+                        <p><strong>№2 (Не чихает):</strong> Нам всё равно. Закон говорит только о тех, кто чихает.</p>
+                        <p><strong>№3 (Фиолетовая):</strong> Нам всё равно. Она могла стать фиолетовой по другой причине (например, съела чернику). Закон не говорит «Только чихающие становятся фиолетовыми».</p>
+                        <p><strong>№4 (Зеленая):</strong> Надо проверить, не чихает ли она. Потому что если она зеленая (НЕ фиолетовая) и при этом чихает — закон нарушен. Это закон контрапозиции: <span class="logic-symbol">¬B → ¬A</span></p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Задача 3 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">3</div>
+                <div class="task-title">Детектор лжи для Шмыг и Хрюпов</div>
+                <span class="task-type">Рыцари и лжецы</span>
+            </div>
+            
+            <div class="condition">
+                <p>На планете живут два вида существ:</p>
+                <ul>
+                    <li><span class="creature">Хрюпы</span> — всегда говорят правду.</li>
+                    <li><span class="creature">Шмыги</span> — всегда лгут.</li>
+                </ul>
+                <p style="margin-top: 15px;">Вы встречаете двух существ: <strong>Бобо</strong> и <strong>Биби</strong>.</p>
+            </div>
+
+            <div class="law-box">
+                Бобо говорит: «Мы оба — Шмыги!»
+            </div>
+
+            <div class="question">
+                <strong>❓ Вопрос:</strong> Кто такой Бобо и кто такой Биби?
+            </div>
+
+            <details>
+                <summary>Показать ответ и объяснение</summary>
+                <div class="answer-content">
+                    <div class="correct-answer">✅ Бобо — Шмыга, Биби — Хрюп</div>
+                    <div class="explanation">
+                        <p><strong>Шаг 1:</strong> Предположим, Бобо — Хрюп (говорит правду). Тогда его фраза «Мы оба Шмыги» должна быть правдой. Но это невозможно, ведь тогда сам Бобо должен быть Шмыгой. <em>Противоречие!</em></p>
+                        <p><strong>Шаг 2:</strong> Значит, <strong>Бобо — Шмыга</strong> (и он лжет).</p>
+                        <p><strong>Шаг 3:</strong> Раз он лжет, то фраза «Мы оба Шмыги» — ложь. Истиной является обратное: «Хотя бы один из нас НЕ Шмыга».</p>
+                        <p><strong>Шаг 4:</strong> Так как мы уже выяснили, что Бобо точно Шмыга, значит, «не Шмыгой» должен быть второй. Следовательно, <strong>Биби — Хрюп</strong>.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Задача 4 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">4</div>
+                <div class="task-title">Вечеринка у Грымз</div>
+                <span class="task-type">И / ИЛИ</span>
+            </div>
+            
+            <div class="condition">
+                <p>Чтобы попасть на элитную вечеринку к <span class="creature">Грымзам</span>, фейсконтроль пропускает существо, только если выполняется условие:</p>
+            </div>
+
+            <div class="law-box">
+                (Существо пушистое <span class="logic-symbol">И</span> у него есть хвост) <span class="logic-symbol">ИЛИ</span> (Существо лысое <span class="logic-symbol">И</span> приносит торт)
+            </div>
+
+            <div class="question">
+                <strong>❓ Вопрос:</strong> Кто из следующих существ пройдет на вечеринку?
+            </div>
+
+            <div class="options">
+                <div class="option">
+                    <span class="option-num">1</span>
+                    <strong>Мурлок:</strong> Лысый, без хвоста, без торта
+                </div>
+                <div class="option">
+                    <span class="option-num">2</span>
+                    <strong>Чупакабрик:</strong> Пушистый, без хвоста, с тортом
+                </div>
+                <div class="option">
+                    <span class="option-num">3</span>
+                    <strong>Сплюш:</strong> Пушистый, с хвостом, без торта
+                </div>
+                <div class="option">
+                    <span class="option-num">4</span>
+                    <strong>Голый Землекоп:</strong> Лысый, с хвостом, с тортом
+                </div>
+            </div>
+
+            <details>
+                <summary>Показать ответ и объяснение</summary>
+                <div class="answer-content">
+                    <div class="correct-answer">✅ Пройдут Сплюш (№3) и Голый Землекоп (№4)</div>
+                    <div class="explanation">
+                        <p><strong>1. Мурлок:</strong> (Лысый <span class="logic-symbol">И</span> торт) = ❌ (Пушистый <span class="logic-symbol">И</span> хвост) = ❌ → <strong>Не проходит</strong></p>
+                        <p><strong>2. Чупакабрик:</strong> Пушистый ✓ <span class="logic-symbol">И</span> Хвост ✗ = ❌ → <strong>Не проходит</strong></p>
+                        <p><strong>3. Сплюш:</strong> Пушистый ✓ <span class="logic-symbol">И</span> Хвост ✓ = ✅ → <strong>Проходит!</strong></p>
+                        <p><strong>4. Голый Землекоп:</strong> Лысый ✓ <span class="logic-symbol">И</span> Торт ✓ = ✅ → <strong>Проходит!</strong></p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Задача 5 -->
+        <div class="task-card">
+            <div class="task-header">
+                <div class="task-number">5</div>
+                <div class="task-title">Силлогизм про Бряков</div>
+                <span class="task-type">Силлогизм</span>
+            </div>
+            
+            <div class="condition">
+                <p>Даны следующие утверждения:</p>
+                <ul>
+                    <li>Ни один <span class="creature">Бряк</span> не умеет играть на баяне.</li>
+                    <li>Все существа, которые едят <span class="item">Вареники</span>, умеют играть на баяне.</li>
+                    <li><span class="creature">Жужа</span> ест Вареники.</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                <strong>❓ Вопрос:</strong> Является ли Жужа Бряком?
+            </div>
+
+            <details>
+                <summary>Показать ответ и объяснение</summary>
+                <div class="answer-content">
+                    <div class="correct-answer">✅ Нет, Жужа точно НЕ Бряк</div>
+                    <div class="explanation">
+                        <p><strong>Цепочка рассуждений:</strong></p>
+                        <p>1️⃣ Жужа ест Вареники → Значит, Жужа умеет играть на баяне (из утверждения 2)</p>
+                        <p>2️⃣ Бряки НЕ умеют играть на баяне (из утверждения 1)</p>
+                        <p>3️⃣ Раз Жужа умеет, а Бряки не умеют — <strong>Жужа не может быть Бряком</strong>.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="footer">
+            <p>🎓 Логика — это весело, когда в ней участвуют Пупырки и Шмыги!</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Нажимайте на зелёные кнопки, чтобы увидеть ответы</p>
+        </div>
+    </div>
+</body>
+</html>
